@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>search navbar</title>
+</head>
+<body>
+    <h2>My Favourites Songs</h2>
+    <input type="text" id="search" placeholder="Search songs.....">
+    <ul id="songslist"></ul>
+</body>
+<script>
+let songs=[
+    "Perfect",
+            "Shape of You",
+            "Believer",
+            "Faded",
+            "Love Me Like You Do",
+            "Attention",
+            "Let Me Down Slowly",
+            "Night Changes",
+            ];
+            
+
+  var search=document.getElementById("search")  
+  var songslist=document.getElementById("songslist")
+  
+  
+
+  function showsongs(songsArray) {
+    songslist.innerHTML="";
+
+
+    songsArray.forEach(function(songs){
+        let li=documnet.createElemnet("li");
+        li.innerText=songs;
+        songslist.appendChild(li);
+
+    });
+
+  }
+
+  showsongs(songs);
+  search.addEventListener("keyup" function(){
+    let value=search.value.toLowerCase();
+      let filteredSongs = songs.filter(function(song) {
+                return song.toLowerCase().includes(value);
+  });
+   showSongs(filteredSongs);
+        });
+
+
+
+</script>
+</html>
